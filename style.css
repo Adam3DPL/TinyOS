@@ -1,0 +1,169 @@
+:root{
+  --bg:#0f1720;
+  --glass: rgba(255,255,255,0.06);
+  --accent: #00c2a8;
+  --text: #e6eef3;
+  --muted:#9fb3bd;
+  --taskbar-height:56px;
+  --radius:12px;
+  --win-shadow: 0 8px 24px rgba(2,6,23,0.6);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body,#desktop{height:100%}
+body{
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:var(--bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow:hidden;
+}
+
+#desktop{
+  position:relative;
+  width:100%;
+  height:100%;
+  touch-action:none;
+  user-select:none;
+}
+
+/* wallpaper canvas fills area */
+#wallpaper{
+  position:absolute; inset:0; width:100%; height:100%;
+}
+
+/* icons on left */
+#icons{
+  position:absolute;
+  left:12px;
+  top:12px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  z-index:2;
+}
+
+.icon{
+  width:64px;
+  height:64px;
+  background:var(--glass);
+  border-radius:10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--accent);
+  font-weight:600;
+  font-size:12px;
+  flex-shrink:0;
+  padding:6px;
+  text-align:center;
+  cursor:pointer;
+  border:1px solid rgba(255,255,255,0.03);
+}
+
+/* windows */
+#windows{position:absolute; inset:0; z-index:3; pointer-events:none}
+
+/* window element */
+.window{
+  position:absolute;
+  width:320px;
+  height:220px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  border-radius:10px;
+  box-shadow:var(--win-shadow);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  pointer-events:auto;
+  backdrop-filter: blur(6px) saturate(120%);
+  border:1px solid rgba(255,255,255,0.04);
+}
+
+.win-header{
+  height:40px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:0 10px;
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.006));
+  cursor:grab;
+  flex-shrink:0;
+  touch-action: none; /* ensure smooth dragging on touch devices */
+}
+
+.win-title{flex:1; font-weight:600; color:var(--muted); font-size:14px}
+.win-controls{display:flex; gap:6px}
+/* make window controls easier to tap on touch devices and clarify close icon */
+.ctrl{
+  width:40px; height:40px; border-radius:10px; display:flex;align-items:center;justify-content:center;
+  background:transparent; border:none; color:var(--muted); cursor:pointer;
+  touch-action: manipulation;
+}
+.ctrl:hover{background:rgba(255,255,255,0.02)}
+.ctrl.btn-close{ color:#ff6b6b; font-weight:700 }
+
+/* content area */
+.win-body{padding:12px; flex:1; font-size:14px; color:var(--text); overflow:auto}
+
+/* taskbar */
+#taskbar{
+  position:absolute;
+  left:0; right:0; bottom:0;
+  height:var(--taskbar-height);
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:8px;
+  background:linear-gradient(180deg, rgba(3,8,12,0.3), rgba(3,8,12,0.6));
+  border-top:1px solid rgba(255,255,255,0.03);
+  z-index:5;
+}
+
+.task-btn{
+  width:44px; height:44px; border-radius:10px; border:none; background:var(--glass); display:flex;align-items:center;justify-content:center;color:var(--text);
+}
+
+#taskbar-center{flex:1; display:flex; gap:8px; align-items:center; padding-left:6px; overflow:auto}
+#tray{display:flex; gap:8px; align-items:center; margin-left:6px}
+#clock{color:var(--muted); font-size:13px; padding:8px}
+
+/* start menu */
+.menu{
+  position:absolute;
+  left:12px;
+  bottom:calc(var(--taskbar-height) + 12px);
+  width:260px;
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius:12px;
+  box-shadow:0 12px 36px rgba(2,6,23,0.6);
+  border:1px solid rgba(255,255,255,0.04);
+  padding:12px;
+  z-index:6;
+}
+
+.menu.hidden{display:none}
+
+.menu-grid{display:flex; gap:8px; flex-wrap:wrap}
+.app-btn{
+  flex:1 0 44%;
+  height:56px;
+  border-radius:10px;
+  border:none;
+  background:rgba(255,255,255,0.02);
+  color:var(--text);
+  font-weight:600;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+}
+
+/* small responsive tweaks */
+@media (max-width:520px){
+  .icon{width:56px;height:56px;font-size:11px}
+  .window{width:92%;height:56%;left:4%;top:12%}
+  #icons{left:8px;top:8px}
+  #taskbar{height:64px}
+}

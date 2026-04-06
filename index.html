@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>OSTiny</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+  {
+    "imports": {
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="desktop">
+    <!-- wallpaper -->
+    <canvas id="wallpaper"></canvas>
+
+    <!-- icons -->
+    <div id="icons"></div>
+
+    <!-- windows container -->
+    <div id="windows"></div>
+
+    <!-- taskbar -->
+    <div id="taskbar">
+      <button id="start-btn" aria-label="Start" class="task-btn">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></svg>
+      </button>
+      <div id="taskbar-center"></div>
+      <div id="tray">
+        <div id="clock"></div>
+      </div>
+    </div>
+
+    <!-- simple start menu -->
+    <div id="start-menu" class="menu hidden">
+      <div class="menu-grid">
+        <button class="app-btn" data-app="terminal">Terminal</button>
+        <button class="app-btn" data-app="notes">Notes</button>
+        <button class="app-btn" data-app="about">About OSTiny</button>
+        <button class="app-btn" data-app="games">Games</button>
+        <button class="app-btn" data-app="browser">Browser</button>
+        <button class="app-btn" data-app="webcam">WebCam</button>
+
+        <button class="app-btn" data-app="settings">Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
